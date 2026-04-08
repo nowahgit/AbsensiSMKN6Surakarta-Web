@@ -30,6 +30,7 @@ class User extends BaseController
             ->join('categories', 'categories.id = users.category_id', 'left')
             ->select('users.*, categories.name as category_name')
             ->where('categories.id !=', '1')
+            ->where('categories.overseer !=', '1')
             ->orderBy('ISNULL(users.id_fingerprint)', 'ASC')
             ->orderBy('users.id_fingerprint','ASC')
             ->findAll();
@@ -252,7 +253,7 @@ class User extends BaseController
         foreach ($files as $file) {
             $fullPath = $folderPath . DIRECTORY_SEPARATOR . $file;
             if (is_dir($fullPath)) {
-                deleteFolder($fullPath); // recursive hapus subfolder
+                $this->deleteFolder($fullPath); // recursive hapus subfolder
             } else {
                 unlink($fullPath); // hapus file
             }

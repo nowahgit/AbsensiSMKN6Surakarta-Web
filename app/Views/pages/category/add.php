@@ -34,12 +34,7 @@
                                 <?= esc(session()->getFlashdata('errdesc')); ?>
                             </div>
                         </div>
-                        <div class="form-group">
-                            <div class="custom-control custom-checkbox">
-                                <input class="custom-control-input" type="checkbox" id="makeoverseer" onchange="make_overseer()" name="overseer" value="1" <?php if(old('overseer') == '1') { echo "checked";}?>>
-                                <label for="makeoverseer" class="custom-control-label">Jadikan Pengawas</label>
-                            </div>
-                        </div>
+
                     </div>
                     <div class="card-footer">
                         <button type="submit" class="btn btn-primary">Simpan</button>

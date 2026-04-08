@@ -32,8 +32,8 @@
                                         <td><?=$key + 1?></td>
                                         <td><?=esc($admin['name'])?></td>
                                         <td>
+                                            <a href="<?=base_url()?>admin/edit/<?=esc($admin['id'])?>" class="btn btn-secondary btn-sm"><i class="fas fa-pen"></i> Ubah</a>
                                             <?php if($admin['id'] != '1'):?>
-                                                <a href="<?=base_url()?>admin/edit/<?=esc($admin['id'])?>" class="btn btn-secondary btn-sm"><i class="fas fa-pen"></i> Ubah</a>
                                                 <button onclick="deleteModal('<?=esc($admin['id'])?>');" class="btn btn-danger btn-sm"><i class="fas fa-trash"></i> Hapus</button>
                                             <?php endif;?>
                                         </td>

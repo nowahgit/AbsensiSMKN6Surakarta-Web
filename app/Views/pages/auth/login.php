@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="<?=base_url()?>images/logo-smkn6.png">
 
   <!-- Font Awesome -->
   <link rel="stylesheet" href="<?=base_url()?>assets/plugins/fontawesome-free/css/all.min.css">
@@ -274,6 +275,21 @@
         max-width: 100%;
       }
     }
+    .watermark {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .watermark a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .watermark a:hover {
+      color: var(--primary-color);
+    }
   </style>
 </head>
 <body>
@@ -352,6 +368,9 @@
             </div>
           </form>
         </div>
+      </div>
+      <div class="watermark">
+        &copy; <?=date('Y')?> SMK Negeri 6 Surakarta. Develop by PT. Enuma Lumina Nusantara x <a href="https://mejaluarid.web.app" target="_blank">MejaLuar</a>
       </div>
     </div>
   </div>

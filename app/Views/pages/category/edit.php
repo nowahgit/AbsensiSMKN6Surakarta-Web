@@ -15,7 +15,7 @@
         <div class="col-12">
             <div class="card">
                 <div class="card-header bg-lightblue">
-                    <h2 class="card-title">Edit Kelas</h2>
+                    <h2 class="card-title">Ubah Kelas</h2>
                 </div>
                 <form method="post" action="<?=base_url()?>category/edit/<?=esc($category['id'])?>">
                     <?= csrf_field(); ?>
@@ -34,12 +34,7 @@
                                 <?= esc(session()->getFlashdata('errdesc')); ?>
                             </div>
                         </div>
-                        <div class="form-group">
-                            <div class="custom-control custom-checkbox">
-                                <input class="custom-control-input" type="checkbox" id="makeoverseer" onchange="make_overseer()" name="overseer" value="1" <?php if($category['overseer'] == '1') { echo "checked";}?>>
-                                <label for="makeoverseer" class="custom-control-label">Jadikan Pengawas</label>
-                            </div>
-                        </div>
+
                     </div>
                     <div class="card-footer">
                         <button type="submit" class="btn btn-success">Simpan</button>
@@ -54,19 +49,6 @@
   <script src="<?=base_url()?>assets/plugins/sweetalert2/sweetalert2.min.js"></script>
   <script src="<?=base_url()?>assets/plugins/select2/js/select2.full.min.js"></script>
   <script>
-    $(document).ready(function() {
-        if ($('#makeoverseer').is(':checked')) {
-            $('#pengawas').prop('disabled',true)
-        }
-    });
-
-    function make_overseer() {
-        if ($('#makeoverseer').is(':checked')) {
-            $('#pengawas').prop('disabled',true)
-        } else {
-            $('#pengawas').prop('disabled',false)
-        }
-    } 
     
     var Toast = Swal.mixin({
         toast: true,

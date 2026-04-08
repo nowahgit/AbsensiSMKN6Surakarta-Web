@@ -342,7 +342,7 @@
             </a>
           </li>
 
-          <?php if(session('user_role') != 'admin') { ?>
+          <?php if(session('user_role') == 'user') { ?>
           <li class="nav-item">
             <a href="<?=base_url()?>log" class="nav-link <?php if($uri->getSegment(1) == 'log') { echo "active"; } ?>">
               <i class="fas fa-clipboard-list"></i>
@@ -356,6 +356,15 @@
             <a href="<?=base_url()?>category" class="nav-link <?php if($uri->getSegment(1) == 'category') { echo "active"; } ?>">
               <i class="fas fa-th-list"></i>
               <p>Daftar Kelas</p>
+            </a>
+          </li>
+          <?php } ?>
+
+          <?php if(session('user_role') == 'admin') { ?>
+          <li class="nav-item">
+            <a href="<?=base_url()?>guardian" class="nav-link <?php if($uri->getSegment(1) == 'guardian') { echo "active"; } ?>">
+              <i class="fas fa-user-tie"></i>
+              <p>Daftar Wali Kelas</p>
             </a>
           </li>
           <?php } ?>
@@ -401,9 +410,18 @@
     </section>
   </div>
 
-  <footer class="main-footer">
-    <span>Copyright &copy; <?=date('Y')?> <a href="https://smkn6solo.sch.id/" style="color: var(--primary-color);">SMK Negeri 6 Surakarta</a>.</span>
-    <span class="float-right d-none d-sm-inline">Digital Attendance System</span>
+  <footer class="main-footer pt-3 pb-3">
+    <div class="row align-items-center">
+      <div class="col-md-9 mb-2 mb-md-0">
+        <span class="text-sm">
+          &copy; <?=date('Y')?> <a href="https://smkn6solo.sch.id/" style="color: var(--primary-color); font-weight: 500;">SMK Negeri 6 Surakarta</a>. 
+          Develop by PT. Enuma Lumina Nusantara x <a href="https://mejaluarid.web.app" target="_blank" style="color: var(--primary-color); font-weight: 500;">MejaLuar</a>
+        </span>
+      </div>
+      <div class="col-md-3 text-md-right">
+        <span class="text-muted text-sm d-none d-sm-inline">Digital Attendance System</span>
+      </div>
+    </div>
   </footer>
 
   <!-- Logout Modal -->

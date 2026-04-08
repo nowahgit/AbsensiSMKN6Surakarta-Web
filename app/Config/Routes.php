@@ -37,6 +37,13 @@
         $routes->post('edit/(:any)', 'Category::editpost/$1');
         $routes->post('delete', 'Category::delete');
     });
+    
+    //guardian
+    $routes->group('guardian', ['filter' => 'admin'], function($routes) {
+        $routes->get('/', 'Guardian::index');
+        $routes->post('add', 'Guardian::addpost');
+        $routes->post('delete', 'Guardian::delete');
+    });
 
     //schedule
     $routes->group('schedule', ['filter' => 'admin-pengawas'], function($routes) {
